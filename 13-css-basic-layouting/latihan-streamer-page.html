@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Windah Basudara | Streamer Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #f1f5f9;
+            background: linear-gradient(135deg, #111827, #0f172a, #1e293b);
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: linear-gradient(90deg, #ff6b35, #ffb347, #ff6b35);
+            padding: 12px;
+            text-align: center;
+            color: #1a1a1a;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.5);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #111827;
+            padding: 18px 8%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            overflow: auto;
+        }
+
+        .nav-logo {
+            float: left;
+            color: #ff7043;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            float: right;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            display: inline-block;
+            margin-left: 25px;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .nav-menu li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 3px;
+            background: #ff7043;
+            transition: 0.3s;
+        }
+
+        .nav-menu li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu li a:hover {
+            color: #ff7043;
+        }
+
+        main {
+            width: 85%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .bio {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            overflow: auto;
+            box-shadow: 0 0 15px rgba(255, 112, 67, 0.15),
+                        0 0 30px rgba(255, 112, 67, 0.1);
+            margin-bottom: 35px;
+        }
+
+        .bio-img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            float: left;
+            margin: 0 25px 15px 0;
+            border-radius: 15px;
+            border: 3px solid #ff7043;
+        }
+
+        .bio h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ff7043, #ffd166, #ff9a76);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bio p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .card-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-wrapper {
+            display: inline-block;
+            position: relative;
+            width: 330px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #1e293b;
+            box-shadow: 0 0 10px #ff7043,
+                        0 0 25px rgba(255, 112, 67, 0.5),
+                        0 0 45px rgba(255, 112, 67, 0.25);
+        }
+
+        .profile-wrapper img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 13px;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+            z-index: 2;
+        }
+
+        :is(.bio h2, .schedule h3, .gallery h3) {
+            margin-bottom: 20px;
+        }
+
+        .schedule {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .schedule h3 {
+            color: #ff7043;
+            font-size: 23px;
+        }
+
+        .schedule ul {
+            list-style: none;
+        }
+
+        .schedule li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: #334155;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .schedule li:nth-child(even) {
+            background: #475569;
+        }
+
+        .schedule li:hover {
+            color: #ffb347;
+            transform: scale(1.03);
+        }
+
+        .gallery {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .gallery h3 {
+            color: #ff7043;
+            font-size: 23px;
+        }
+
+        .video-item {
+            display: inline-block;
+            vertical-align: top;
+            width: 220px;
+            background: #334155;
+            margin: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        .video-item img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h4 {
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .video-info p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .gallery:has(.video-item:hover) .video-item:not(:hover) {
+            filter: grayscale(100%);
+            opacity: 0.4;
+        }
+
+        .video-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 112, 67, 0.5);
+        }
+
+        .chat-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7043, #ffb347);
+            color: white;
+            text-decoration: none;
+            font-size: 28px;
+            text-align: center;
+            line-height: 60px;
+            box-shadow: 0 0 15px rgba(255, 112, 67, 0.6);
+            transition: 0.3s;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            background: #ff5722;
+        }
+
+        @media screen and (max-width: 700px) {
+            main {
+                width: 92%;
+            }
+
+            .navbar {
+                text-align: center;
+            }
+
+            .nav-logo {
+                float: none;
+                display: block;
+                margin-bottom: 15px;
+            }
+
+            .nav-menu {
+                float: none;
+            }
+
+            .nav-menu li {
+                margin: 0 8px;
+            }
+
+            .bio-img {
+                float: none;
+                display: block;
+                margin: 0 auto 20px;
+                width: 180px;
+                height: 180px;
+            }
+
+            .bio h2 {
+                text-align: center;
+                font-size: 25px;
+            }
+
+            .profile-wrapper {
+                width: 90%;
+                max-width: 330px;
+            }
+
+            .video-item {
+                width: 90%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-banner">
+        🔥 WELCOME TO WINDah BASUDARA'S STREAMING WORLD! 🔥
+    </div>
+
+    <nav class="navbar">
+        <a href="#home" class="nav-logo">WINDAH</a>
+
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#gallery">Videos</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section class="bio" id="about">
+            <img src="https://cdn-jpr.jawapos.com/images/16/2025/08/17/Screenshot_20250817_152404_YouTube-2761225734.jpg"
+                 alt="Windah Basudara Profile" class="bio-img">
+
+            <h2>The Legend of Windah Basudara</h2>
+
+            <p>
+                Halo, Barudak! Windah Basudara, atau yang dikenal dengan
+                Brando, merupakan salah satu content creator dan streamer
+                gaming populer asal Indonesia.
+            </p>
+
+            <p>
+                Ia dikenal melalui berbagai konten gaming, reaksi spontan,
+                humor khas, serta interaksi seru bersama para penontonnya.
+                Mulai dari game horror, petualangan, hingga game populer
+                lainnya selalu punya cerita tersendiri di setiap livestream.
+            </p>
+
+            <p>
+                Dengan kepribadian yang ekspresif dan gaya entertaining,
+                Windah berhasil membangun komunitas penonton yang loyal
+                dan dikenal sebagai Barudak.
+            </p>
+        </section>
+
+        <section class="card-container" id="home">
+            <figure class="profile-wrapper">
+                <span class="badge">● LIVE NOW</span>
+
+                <img src="https://image.idntimes.com/post/20230515/foto-cover-8ab93d18b48a0350a0b912cb1ffa411b.jpeg"
+                     alt="Windah Basudara">
+            </figure>
+        </section>
+
+        <section class="schedule" id="schedule">
+            <h3>🎮 Weekly Streaming Schedule</h3>
+
+            <ul>
+                <li>Senin: <b>19.00 - 22.00</b> (Gaming Session)</li>
+                <li>Rabu: <b>19.00 - 22.00</b> (Adventure Games)</li>
+                <li>Jumat: <b>20.00 - Late</b> (Horror Night)</li>
+                <li>Sabtu: <b>15.00 - 18.00</b> (Community Games)</li>
+            </ul>
+        </section>
+
+        <section class="gallery" id="gallery">
+            <h3>Latest Highlights</h3>
+
+            <figure class="video-item">
+                <img src="https://d2v6npc8wmnkqk.cloudfront.net/storage/tinymce/ex2XShd9RgUlqx23RpooZZIfRy0YX63KLteDv0Pc.jpg"
+                     alt="Windah Gaming">
+
+                <figcaption class="video-info">
+                    <h4>Gaming Session</h4>
+                    <p>Gaming • Gameplay moments</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="https://image.idntimes.com/post/20230406/snapinstaapp-50710820-2255044291442230-1309636601843286759-n-1080-6b1effc3e6db43ac84495756217e21c4.jpg?tr=w-3840"
+                     alt="Windah Live Reaction">
+
+                <figcaption class="video-info">
+                    <h4>Live Reaction</h4>
+                    <p>Livestream • Funny reactions</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="https://api.duniagames.co.id/api/content/upload/file/2567889661660203431.jpg"
+                     alt="Windah Entertainment">
+
+                <figcaption class="video-info">
+                    <h4>Funny Moments</h4>
+                    <p>Entertainment • Memorable clips</p>
+                </figcaption>
+            </figure>
+
+            <figure class="video-item">
+                <img src="https://awsimages.detik.net.id/community/media/visual/2026/11/21/windah-basudara-1795194322290.webp?w=1200"
+                     alt="Windah Community">
+
+                <figcaption class="video-info">
+                    <h4>Barudak Community</h4>
+                    <p>Community • Streaming moments</p>
+                </figcaption>
+            </figure>
+        </section>
+
+    </main>
+
+    <a href="https://www.youtube.com/@WindahBasudara"
+       class="chat-btn" title="Watch Windah">💬</a>
+
+</body>
+</html>
